@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Royal Marwar dark court theme (default). Warm sandstone light tokens apply only when explicitly light. */
+:root {
+  color-scheme: dark;
+
+  /* --- Marwar royal dark token set --- */
+
+  /* Backgrounds: deep obsidian-burgundy */
+  --background:       350 28% 5%;
+  --surface:          350 24% 9%;
+  --surface-elevated: 348 22% 13%;
+
+  /* Semantic surface aliases */
+  --card:             350 24% 9%;
+  --card-foreground:  38 36% 93%;
+  --popover:          348 22% 12%;
+  --popover-foreground: 38 36% 93%;
+  --muted:            350 20% 11%;
+
+  /* Borders / inputs: warm muted bronze */
+  --border:           30 22% 20%;
+  --input:            30 22% 22%;
+
+  /* Foreground: warm ivory sandstone */
+  --foreground:       38 36% 94%;
+  --muted-foreground: 34 16% 62%;
+
+  /* Brand — antique royal gold */
+  --primary:            39 82% 58%;
+  --primary-foreground: 350 35% 8%;
+
+  /* Secondary — deep velvet maroon */
+  --secondary:            348 28% 16%;
+  --secondary-foreground: 38 36% 93%;
+
+  /* Accent — saffron gold */
+  --accent:            32 88% 55%;
+  --accent-foreground: 350 35% 8%;
+
+  /* Destructive — end call, error states only */
+  --destructive:            0 72% 58%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Focus ring */
+  --ring: 39 82% 58%;
+
+  /* Radius base (8px) */
+  --radius: 0.5rem;
+
+  /* Charts */
+  --chart-1: 39 82% 58%;
+  --chart-2: 28 80% 52%;
+  --chart-3: 348 52% 48%;
+  --chart-4: 0 72% 58%;
+  --chart-5: 44 65% 70%;
+
+  /* Sidebar */
+  --sidebar-background:         350 24% 9%;
+  --sidebar-foreground:         38 36% 94%;
+  --sidebar-primary:            39 82% 58%;
+  --sidebar-primary-foreground: 350 35% 8%;
+  --sidebar-accent:             348 22% 14%;
+  --sidebar-accent-foreground:  38 36% 94%;
+  --sidebar-border:             30 22% 20%;
+  --sidebar-ring:               39 82% 58%;
+
+  /* AgentVisualizer: warm royal ramp (saffron → antique gold → crimson rose) */
+  --viz-stop-1: 28 92% 56%;
+  --viz-stop-2: 42 88% 68%;
+  --viz-stop-3: 345 68% 56%;
+
+  /* Font */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(122, 24, 42, 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 95%, rgba(196, 138, 42, 0.1), transparent 70%);
+}
+
+/* --- Entry animations --- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-d1 { animation-delay: 60ms; }
+.animate-fade-up-d2 { animation-delay: 120ms; }
+.animate-fade-up-d3 { animation-delay: 180ms; }
+
+/* --- MicButtonWithVisualizer: force a true circle ---
+   The parent flex can stretch the <button> unevenly. */
+.conversation-mic-host {
+  flex-shrink: 0;
+}
+.conversation-mic-host > button {
+  aspect-ratio: 1 / 1;
+  width: 3rem;
+  height: 3rem;
+  min-width: 3rem;
+  min-height: 3rem;
+  max-width: 3rem;
+  max-height: 3rem;
+  border-radius: 9999px;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: visible; /* Web Audio bar visualizer in bottom band; avoid clipping */
+}
+@media (min-width: 640px) {
+  .conversation-mic-host > button {
+    width: 3.5rem;
+    height: 3.5rem;
+    min-width: 3.5rem;
+    min-height: 3.5rem;
+    max-width: 3.5rem;
+    max-height: 3.5rem;
+  }
+}
+
+/* Thinking-level step slider (native range, 4 stops). */
+.step-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.25rem;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.step-slider:disabled { cursor: not-allowed; opacity: 0.5; }
+.step-slider:focus-visible { outline: none; box-shadow: 0 0 0 2px #101010, 0 0 0 4px hsl(var(--ring)); }
+.step-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, hsl(var(--primary)) var(--slider-fill, 0%), #444 var(--slider-fill, 0%));
+}
+.step-slider::-moz-range-track { height: 6px; border-radius: 9999px; background: #444; }
+.step-slider::-moz-range-progress { height: 6px; border-radius: 9999px; background: hsl(var(--primary)); }
+.step-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.25rem;
+  width: 1.25rem;
+  margin-top: -7px;
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--primary));
+  background: #101010;
+}
+.step-slider::-moz-range-thumb {
+  height: 1.25rem;
+  width: 1.25rem;
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--primary));
+  background: #101010;
+}

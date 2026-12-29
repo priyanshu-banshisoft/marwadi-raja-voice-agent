@@ -5,7 +5,7 @@ const rootDir = dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'standalone',
+  ...(process.env.NETLIFY === 'true' ? {} : { output: 'standalone' }),
   images: {
     unoptimized: true,
   },

@@ -140,6 +140,9 @@ dist
 # Local Agora CLI project binding (written by agora init)
 .agora/
 
+# Netlify local link state
+.netlify/
+
 # Local secrets, backups and tool state (never commit)
 .env*
 !.env.example
